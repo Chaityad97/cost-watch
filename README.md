@@ -26,3 +26,29 @@ node server.js
 For a real deployment, set `MONGO_URI` to the connection string for MongoDB
 Atlas or an installed MongoDB instance. Do not use the temporary development
 database for production data.
+
+## Dashboard
+
+The React dashboard is in `client/`. In another terminal, run:
+
+```powershell
+cd client
+npm install
+npm run dev
+```
+
+Open the localhost URL printed by Vite. Its `/api` requests are proxied to the
+API on port 3000.
+
+### Demo data
+
+Add these services in the dashboard, then upload `client/demo-costs.csv`:
+
+| Name | Team | Monthly budget |
+| --- | --- | ---: |
+| EC2 | Platform | 18000 |
+| S3 | *(leave empty)* | 5000 |
+| Logs | DevOps | 3000 |
+
+For December 2026, EC2 is flagged for a spike and over-budget spend, S3 for
+missing an owner, and Logs has no flags.
