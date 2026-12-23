@@ -1,54 +1,22 @@
 # CostWatch
 
-## Backend
+## Screenshot
+![Dashboard](screenshots/costwatch-dashboard.png)
 
-The Express API is in `server/`. Install its dependencies with `npm install`
-from that directory, then run the tests with `npm test`.
+## AI development experience (Code0)
+1. Backend planning: Code0 produced a plan. I found it had misread "detection"
+   because PLAN.md was empty.
+2. Plan correction: I restated the rules. I then asked for the missing server.js,
+   detection service and tests, and to keep service name casing.
+3. Backend generation: Code0 wrote the models, routes, detection logic and tests
+   until the free daily limit was reached.
 
-### Local development database
+I then used other AI tools to fix bugs (dashboard route, CSV upload, Jest and
+MongoDB driver clash) and to build the React frontend. I verified the result with
+13 passing tests, a frontend build and the demo data.
 
-`server/dev-db.js` starts a temporary MongoDB instance on port 27017 using
-`mongodb-memory-server`. It is only for local development; all database data is
-lost when the process stops. Keep it running in one terminal:
-
-```powershell
-cd server
-node dev-db.js
-```
-
-In a second terminal, start the API:
-
-```powershell
-cd server
-node server.js
-```
-
-For a real deployment, set `MONGO_URI` to the connection string for MongoDB
-Atlas or an installed MongoDB instance. Do not use the temporary development
-database for production data.
-
-## Dashboard
-
-The React dashboard is in `client/`. In another terminal, run:
-
-```powershell
-cd client
-npm install
-npm run dev
-```
-
-Open the localhost URL printed by Vite. Its `/api` requests are proxied to the
-API on port 3000.
-
-### Demo data
-
-Add these services in the dashboard, then upload `client/demo-costs.csv`:
-
-| Name | Team | Monthly budget |
-| --- | --- | ---: |
-| EC2 | Platform | 18000 |
-| S3 | *(leave empty)* | 5000 |
-| Logs | DevOps | 3000 |
-
-For December 2026, EC2 is flagged for a spike and over-budget spend, S3 for
-missing an owner, and Logs has no flags.
+## Known limitations
+- No authentication
+- No live cloud billing integration; costs are entered through CSV or the API
+- CSV parsing does not support quoted commas
+- The local dev database loses data when stopped
